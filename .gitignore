@@ -1,0 +1,5 @@
+# Godot 4 editor/import cache (regenerated on open)
+.godot/
+# Editor crash leftovers
+*.tmp
+*.translation

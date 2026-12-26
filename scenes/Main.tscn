@@ -1,0 +1,359 @@
+[gd_scene format=3 uid="uid://cjvbtc8in8bjp"]
+
+[ext_resource type="PackedScene" uid="uid://w87750kai1bi" path="res://scenes/Bottle.tscn" id="1_bottle"]
+[ext_resource type="Script" uid="uid://b4x8gdmqb5s7j" path="res://scripts/LevelManager.gd" id="3_lvl"]
+[ext_resource type="Script" uid="uid://chjgtg3ga5q7s" path="res://scripts/MobileControls.gd" id="4_ui"]
+[ext_resource type="Script" uid="uid://breoxotpkpkft" path="res://scripts/CameraManager.gd" id="5_cam"]
+[ext_resource type="Script" uid="uid://bfagq7ruht4mb" path="res://scripts/CameraRig.gd" id="6_cam"]
+[ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="7_pchost"]
+[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="8_pcam3d"]
+[ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="9_camres"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="10_pctween"]
+[ext_resource type="Script" uid="uid://dcjjjhvv6ouiw" path="res://scripts/CameraZone.gd" id="11_camzone"]
+[ext_resource type="Script" uid="uid://pwey1y2vtbpv" path="res://scripts/CameraBounds.gd" id="12_cambounds"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_Golden"]
+sky_top_color = Color(0.24, 0.54, 0.78, 1)
+sky_horizon_color = Color(0.98, 0.78, 0.54, 1)
+ground_bottom_color = Color(0.76, 0.52, 0.36, 1)
+ground_horizon_color = Color(0.98, 0.78, 0.54, 1)
+
+[sub_resource type="Sky" id="Sky_Golden"]
+sky_material = SubResource("SkyMat_Golden")
+
+[sub_resource type="Environment" id="Env_Golden"]
+background_mode = 2
+sky = SubResource("Sky_Golden")
+ambient_light_source = 2
+ambient_light_color = Color(1, 0.92, 0.8, 1)
+ambient_light_energy = 0.55
+tonemap_mode = 2
+
+[sub_resource type="Resource" id="PCamTween_Follow"]
+script = ExtResource("10_pctween")
+duration = 0.75
+transition = 7
+
+[sub_resource type="Resource" id="PCamRes_Follow"]
+script = ExtResource("9_camres")
+size = 11.5
+
+[sub_resource type="BoxShape3D" id="Shape_ZoneA"]
+size = Vector3(15.5, 11, 6)
+
+[sub_resource type="Resource" id="PCamTween_ZoneA"]
+script = ExtResource("10_pctween")
+duration = 0.85
+transition = 7
+
+[sub_resource type="Resource" id="PCamRes_ZoneA"]
+script = ExtResource("9_camres")
+size = 11.5
+
+[sub_resource type="BoxShape3D" id="Shape_ZoneC"]
+size = Vector3(7.5, 13, 6)
+
+[sub_resource type="Resource" id="PCamTween_ZoneC"]
+script = ExtResource("10_pctween")
+duration = 0.7
+transition = 7
+
+[sub_resource type="Resource" id="PCamRes_ZoneC"]
+script = ExtResource("9_camres")
+size = 10.5
+
+[sub_resource type="BoxShape3D" id="Shape_ZoneE"]
+size = Vector3(13, 12, 6)
+
+[sub_resource type="Resource" id="PCamTween_ZoneE"]
+script = ExtResource("10_pctween")
+duration = 0.9
+transition = 7
+
+[sub_resource type="Resource" id="PCamRes_ZoneE"]
+script = ExtResource("9_camres")
+size = 13.0
+
+[sub_resource type="BoxShape3D" id="Shape_GlobalBounds"]
+size = Vector3(66, 26, 6)
+
+[sub_resource type="BoxMesh" id="Mesh_BgHouse"]
+size = Vector3(6, 10, 1.5)
+
+[sub_resource type="StandardMaterial3D" id="Mat_bg_pink"]
+albedo_color = Color(0.86, 0.62, 0.56, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="Mat_bg_blue"]
+albedo_color = Color(0.56, 0.72, 0.76, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="Mat_bg_ochre"]
+albedo_color = Color(0.9, 0.76, 0.54, 1)
+roughness = 0.95
+
+[node name="Main" type="Node3D" unique_id=1942801233]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=436014362]
+environment = SubResource("Env_Golden")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1982302162]
+transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 16, 14)
+light_color = Color(1, 0.93, 0.78, 1)
+light_energy = 1.25
+shadow_enabled = true
+
+[node name="Bottle" parent="." unique_id=740260283 node_paths=PackedStringArray("aim_line") instance=ExtResource("1_bottle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+aim_line = NodePath("../MobileControls/AimLine")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=145072788]
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 3.4, 18)
+top_level = true
+current = true
+size = 11.5
+
+[node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=1450727901]
+process_priority = 300
+process_physics_priority = 300
+script = ExtResource("7_pchost")
+
+[node name="CameraRig" type="Node3D" parent="." unique_id=1450727999]
+script = ExtResource("6_cam")
+camera_path = NodePath("../Camera3D")
+follow_pcam_path = NodePath("FollowPCam")
+
+[node name="FollowPCam" type="Node3D" parent="CameraRig" unique_id=1450728001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 3.4, 18)
+script = ExtResource("8_pcam3d")
+priority = 20
+follow_mode = 5
+tween_resource = SubResource("PCamTween_Follow")
+tween_on_load = false
+camera_3d_resource = SubResource("PCamRes_Follow")
+follow_offset = Vector3(1.5, 1.4, 0)
+follow_damping = true
+follow_damping_value = Vector3(0.18, 0.2, 0.1)
+follow_distance = 18.0
+dead_zone_width = Vector2(0.16, 0.16)
+dead_zone_height = Vector2(0.14, 0.14)
+dead_zone_depth = Vector2(0.5, 0.5)
+spring_length = 18.0
+
+[node name="CameraManager" type="Node" parent="." unique_id=1450730003]
+script = ExtResource("5_cam")
+bottle = NodePath("../Bottle")
+camera_rig = NodePath("../CameraRig")
+
+[node name="CameraZones" type="Node3D" parent="." unique_id=1450731001]
+
+[node name="Zone_AreaA_StartRoom" type="Area3D" parent="CameraZones" unique_id=1450731010]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 2.5, 0)
+monitorable = false
+script = ExtResource("11_camzone")
+
+[node name="ZoneShape" type="CollisionShape3D" parent="CameraZones/Zone_AreaA_StartRoom" unique_id=1450731011]
+shape = SubResource("Shape_ZoneA")
+
+[node name="RoomPCam" type="Node3D" parent="CameraZones/Zone_AreaA_StartRoom" unique_id=1450731012]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 18)
+script = ExtResource("8_pcam3d")
+tween_resource = SubResource("PCamTween_ZoneA")
+tween_on_load = false
+camera_3d_resource = SubResource("PCamRes_ZoneA")
+
+[node name="Zone_AreaC_Chimney" type="Area3D" parent="CameraZones" unique_id=1450731020]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 5.8, 0)
+monitorable = false
+script = ExtResource("11_camzone")
+zone_mode = 0
+offset = Vector3(0, 1.2, 0)
+ortho_size = 10.5
+look_ahead = 2.0
+velocity_look_ahead = 1.6
+damping = Vector3(0.16, 0.18, 0.1)
+dead_zone_width = Vector2(0.12, 0.12)
+dead_zone_height = Vector2(0.12, 0.12)
+tween_duration = 0.7
+
+[node name="ZoneShape" type="CollisionShape3D" parent="CameraZones/Zone_AreaC_Chimney" unique_id=1450731021]
+shape = SubResource("Shape_ZoneC")
+
+[node name="ChimneyPCam" type="Node3D" parent="CameraZones/Zone_AreaC_Chimney" unique_id=1450731022]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 18)
+script = ExtResource("8_pcam3d")
+follow_mode = 5
+tween_resource = SubResource("PCamTween_ZoneC")
+tween_on_load = false
+camera_3d_resource = SubResource("PCamRes_ZoneC")
+follow_offset = Vector3(0, 1.2, 0)
+follow_damping = true
+follow_damping_value = Vector3(0.16, 0.18, 0.1)
+follow_distance = 18.0
+dead_zone_width = Vector2(0.12, 0.12)
+dead_zone_height = Vector2(0.12, 0.12)
+dead_zone_depth = Vector2(0.5, 0.5)
+spring_length = 18.0
+
+[node name="Zone_AreaE_FinishRoom" type="Area3D" parent="CameraZones" unique_id=1450731030]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.5, 8, 0)
+monitorable = false
+script = ExtResource("11_camzone")
+room_follow_influence = 0.18
+ortho_size = 13.0
+tween_duration = 0.9
+
+[node name="ZoneShape" type="CollisionShape3D" parent="CameraZones/Zone_AreaE_FinishRoom" unique_id=1450731031]
+shape = SubResource("Shape_ZoneE")
+
+[node name="RoomPCam" type="Node3D" parent="CameraZones/Zone_AreaE_FinishRoom" unique_id=1450731032]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 18)
+script = ExtResource("8_pcam3d")
+tween_resource = SubResource("PCamTween_ZoneE")
+tween_on_load = false
+camera_3d_resource = SubResource("PCamRes_ZoneE")
+
+[node name="CameraBounds" type="Area3D" parent="." unique_id=1450732001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 6, 0)
+monitoring = false
+monitorable = false
+script = ExtResource("12_cambounds")
+
+[node name="BoundsShape" type="CollisionShape3D" parent="CameraBounds" unique_id=1450732002]
+shape = SubResource("Shape_GlobalBounds")
+
+[node name="LevelManager" type="Node" parent="." unique_id=822328735]
+script = ExtResource("3_lvl")
+bottle = NodePath("../Bottle")
+mobile_controls = NodePath("../MobileControls")
+
+[node name="BackgroundScenery" type="Node3D" parent="." unique_id=1644065267]
+
+[node name="House1" type="MeshInstance3D" parent="BackgroundScenery" unique_id=1395734057]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -9)
+mesh = SubResource("Mesh_BgHouse")
+surface_material_override/0 = SubResource("Mat_bg_pink")
+
+[node name="House2" type="MeshInstance3D" parent="BackgroundScenery" unique_id=580470146]
+transform = Transform3D(1.1, 0, 0, 0, 1.3, 0, 0, 0, 1, 6, 1.5, -11)
+mesh = SubResource("Mesh_BgHouse")
+surface_material_override/0 = SubResource("Mat_bg_blue")
+
+[node name="House3" type="MeshInstance3D" parent="BackgroundScenery" unique_id=356918247]
+transform = Transform3D(0.95, 0, 0, 0, 1.15, 0, 0, 0, 1, 15, 2, -10)
+mesh = SubResource("Mesh_BgHouse")
+surface_material_override/0 = SubResource("Mat_bg_ochre")
+
+[node name="House4" type="MeshInstance3D" parent="BackgroundScenery" unique_id=227961218]
+transform = Transform3D(1.2, 0, 0, 0, 1.4, 0, 0, 0, 1, 25, 3, -11)
+mesh = SubResource("Mesh_BgHouse")
+surface_material_override/0 = SubResource("Mat_bg_pink")
+
+[node name="House5" type="MeshInstance3D" parent="BackgroundScenery" unique_id=966249482]
+transform = Transform3D(1.1, 0, 0, 0, 1.35, 0, 0, 0, 1, 36, 4, -10)
+mesh = SubResource("Mesh_BgHouse")
+surface_material_override/0 = SubResource("Mat_bg_blue")
+
+[node name="LevelGeometry" type="Node3D" parent="." unique_id=1879919543]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="LevelGeometry" unique_id=1874421261]
+transform = Transform3D(1.957124, 0, 0, 0, 1.6839356, 0, 0, 0, 1.6839356, 17.675, -1.3481092, 1.0566924)
+use_collision = true
+size = Vector3(27.341675, 1, 5.1398926)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="LevelGeometry" unique_id=1699388146]
+transform = Transform3D(1.957124, 0, 0, 0, 1.6839356, 0, 0, 0, 1.6839356, 17.675, 7.2251325, 1.0566924)
+use_collision = true
+size = Vector3(27.341675, 1, 5.1398926)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="LevelGeometry" unique_id=1084248900]
+transform = Transform3D(0.3837107, 0, 0, 0, 1.6839356, 0, 0, 0, 1.6839356, 17.675, -0.26374292, 1.0566924)
+use_collision = true
+size = Vector3(27.341675, 1, 5.1398926)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="LevelGeometry" unique_id=741925902]
+transform = Transform3D(0.3837107, 0, 0, 0, 3.2906482, 0, 0, 0, 1.6839356, 26.17432, -0.26374292, 1.0566924)
+use_collision = true
+size = Vector3(27.341675, 1, 5.1398926)
+
+[node name="MobileControls" type="CanvasLayer" parent="." unique_id=12367084 node_paths=PackedStringArray("bottle", "pressure_system", "level_manager", "touch_area", "main_thrust_btn", "left_thrust_btn", "right_thrust_btn", "reset_btn", "pressure_bar", "status_label")]
+script = ExtResource("4_ui")
+bottle = NodePath("../Bottle")
+pressure_system = NodePath("../Bottle/PressureSystem")
+level_manager = NodePath("../LevelManager")
+touch_area = NodePath("TouchArea")
+main_thrust_btn = NodePath("MainThrustBtn")
+left_thrust_btn = NodePath("LeftThrustBtn")
+right_thrust_btn = NodePath("RightThrustBtn")
+reset_btn = NodePath("ResetBtn")
+pressure_bar = NodePath("PressureBar")
+status_label = NodePath("StatusLabel")
+
+[node name="TouchArea" type="Control" parent="MobileControls" unique_id=571570224]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AimLine" type="Line2D" parent="MobileControls" unique_id=878975006]
+width = 6.0
+default_color = Color(1, 0.92, 0.35, 0.95)
+
+[node name="PressureBar" type="ProgressBar" parent="MobileControls" unique_id=787478822]
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 280.0
+offset_bottom = 54.0
+value = 100.0
+
+[node name="StatusLabel" type="Label" parent="MobileControls" unique_id=1987793973]
+offset_left = 24.0
+offset_top = 62.0
+offset_right = 460.0
+offset_bottom = 92.0
+text = "Drag to slingshot | Space / Thrust | A & D / Side Thrust"
+
+[node name="ResetBtn" type="Button" parent="MobileControls" unique_id=399025961]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -124.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 72.0
+text = "RESET"
+
+[node name="LeftThrustBtn" type="Button" parent="MobileControls" unique_id=1563460236]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = -148.0
+offset_right = 138.0
+offset_bottom = -38.0
+text = "ROT L"
+
+[node name="RightThrustBtn" type="Button" parent="MobileControls" unique_id=428215245]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 154.0
+offset_top = -148.0
+offset_right = 264.0
+offset_bottom = -38.0
+text = "ROT R"
+
+[node name="MainThrustBtn" type="Button" parent="MobileControls" unique_id=1151825097]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -168.0
+offset_top = -168.0
+offset_right = -28.0
+offset_bottom = -28.0
+text = "THRUST"

@@ -1,0 +1,144 @@
+[gd_scene format=3 uid="uid://w87750kai1bi"]
+
+[ext_resource type="Script" uid="uid://cxyuyp0isineq" path="res://scripts/BottleController.gd" id="1_bottle"]
+[ext_resource type="Script" uid="uid://dvy54sn08k1se" path="res://scripts/PressureSystem.gd" id="2_pressure"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_bottle"]
+friction = 0.72
+bounce = 0.14
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.3
+height = 1.5391212
+
+[sub_resource type="StandardMaterial3D" id="Mat_plastic"]
+transparency = 1
+albedo_color = Color(0.55, 0.88, 1, 0.42)
+metallic = 0.05
+roughness = 0.15
+
+[sub_resource type="CylinderMesh" id="Mesh_body"]
+material = SubResource("Mat_plastic")
+top_radius = 0.28
+bottom_radius = 0.29
+height = 1.1553125
+
+[sub_resource type="StandardMaterial3D" id="Mat_soda"]
+albedo_color = Color(0.14, 0.68, 0.92, 1)
+roughness = 0.25
+
+[sub_resource type="CylinderMesh" id="Mesh_soda"]
+material = SubResource("Mat_soda")
+top_radius = 0.24
+bottom_radius = 0.25
+height = 0.62
+
+[sub_resource type="CylinderMesh" id="Mesh_shoulder"]
+material = SubResource("Mat_plastic")
+top_radius = 0.13
+bottom_radius = 0.28
+height = 0.26
+
+[sub_resource type="StandardMaterial3D" id="Mat_label"]
+albedo_color = Color(0.96, 0.94, 0.86, 1)
+roughness = 0.6
+
+[sub_resource type="CylinderMesh" id="Mesh_label"]
+material = SubResource("Mat_label")
+top_radius = 0.292
+bottom_radius = 0.292
+height = 0.32
+
+[sub_resource type="StandardMaterial3D" id="Mat_label_stripe"]
+albedo_color = Color(0.92, 0.24, 0.2, 1)
+roughness = 0.55
+
+[sub_resource type="CylinderMesh" id="Mesh_stripe"]
+material = SubResource("Mat_label_stripe")
+top_radius = 0.296
+bottom_radius = 0.296
+height = 0.1
+
+[sub_resource type="StandardMaterial3D" id="Mat_cap"]
+albedo_color = Color(0.88, 0.18, 0.16, 1)
+roughness = 0.45
+
+[sub_resource type="CylinderMesh" id="Mesh_cap"]
+material = SubResource("Mat_cap")
+top_radius = 0.135
+bottom_radius = 0.145
+height = 0.18
+
+[sub_resource type="StandardMaterial3D" id="Mat_jet"]
+albedo_color = Color(1, 0.96, 0.82, 1)
+emission_enabled = true
+emission = Color(1, 0.82, 0.32, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="CylinderMesh" id="Mesh_jet"]
+material = SubResource("Mat_jet")
+top_radius = 0.0
+bottom_radius = 0.2
+height = 0.65
+
+[node name="Bottle" type="RigidBody3D" unique_id=1586281152 node_paths=PackedStringArray("pressure_system", "main_jet_fx", "left_jet_fx", "right_jet_fx")]
+axis_lock_linear_z = true
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+mass = 1.2
+physics_material_override = SubResource("PhysicsMaterial_bottle")
+contact_monitor = true
+max_contacts_reported = 8
+script = ExtResource("1_bottle")
+pressure_system = NodePath("PressureSystem")
+main_jet_fx = NodePath("MainJetFX")
+left_jet_fx = NodePath("LeftJetFX")
+right_jet_fx = NodePath("RightJetFX")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1699796870]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.07956058, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="Visuals" type="Node3D" parent="." unique_id=213518532]
+
+[node name="BodyMesh" type="MeshInstance3D" parent="Visuals" unique_id=1169104149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.21765625, 0)
+mesh = SubResource("Mesh_body")
+
+[node name="SodaInner" type="MeshInstance3D" parent="Visuals" unique_id=401045079]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, 0)
+mesh = SubResource("Mesh_soda")
+
+[node name="ShoulderMesh" type="MeshInstance3D" parent="Visuals" unique_id=2037622090]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49, 0)
+mesh = SubResource("Mesh_shoulder")
+
+[node name="LabelBand" type="MeshInstance3D" parent="Visuals" unique_id=1175147113]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+mesh = SubResource("Mesh_label")
+
+[node name="LabelStripe" type="MeshInstance3D" parent="Visuals" unique_id=455037945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+mesh = SubResource("Mesh_stripe")
+
+[node name="CapMesh" type="MeshInstance3D" parent="Visuals" unique_id=1619266396]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
+mesh = SubResource("Mesh_cap")
+
+[node name="MainJetFX" type="MeshInstance3D" parent="." unique_id=1992723047]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 1.0792347, 0)
+visible = false
+mesh = SubResource("Mesh_jet")
+
+[node name="LeftJetFX" type="MeshInstance3D" parent="." unique_id=1956461397]
+transform = Transform3D(-1.9670125e-08, 0.55, 0, -0.45, -2.4041263e-08, 0, 0, 0, 0.45, -0.45, 0.55, 0)
+visible = false
+mesh = SubResource("Mesh_jet")
+
+[node name="RightJetFX" type="MeshInstance3D" parent="." unique_id=1844142412]
+transform = Transform3D(-1.9670125e-08, -0.55, 0, 0.45, -2.4041263e-08, 0, 0, 0, 0.45, 0.45, 0.55, 0)
+visible = false
+mesh = SubResource("Mesh_jet")
+
+[node name="PressureSystem" type="Node" parent="." unique_id=1849808135]
+script = ExtResource("2_pressure")
